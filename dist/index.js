@@ -26155,7 +26155,7 @@ async function run() {
     const text = core.getInput('text');
 
     if (!text) {
-      core.setFailed('You have to provide text or json param');
+      core.setFailed('You have to provide text param');
       return;
     }
 
@@ -26168,7 +26168,7 @@ async function run() {
     let attachment = {};
 
     attachment.fallback    = core.getInput('fallback');
-    attachment.color       = core.getInput('color') ?? colors[core.getInput('notification_type')] ?? colors['info'];
+    attachment.color       = core.getInput('color') || colors[core.getInput('notification_type')] || colors['info'];
     attachment.pretext     = core.getInput('pretext');
     attachment.author_name = core.getInput('author_name');
     attachment.author_link = core.getInput('author_link');
